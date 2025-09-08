@@ -1,0 +1,30 @@
+default_agent: app_review
+agents:
+  app_review:
+    name: app_review
+    entrypoint: app_review_agent.py
+    platform: linux/arm64
+    container_runtime: docker
+    aws:
+      execution_role: arn:aws:iam::536697227714:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-b2a8562b28
+      execution_role_auto_create: false
+      account: '536697227714'
+      region: us-east-1
+      ecr_repository: 536697227714.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-app_review
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+    bedrock_agentcore:
+      agent_id: app_review-IyomtEAXKO
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:536697227714:runtime/app_review-IyomtEAXKO
+      agent_session_id: null
+    codebuild:
+      project_name: bedrock-agentcore-app_review-builder
+      execution_role: arn:aws:iam::536697227714:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-b2a8562b28
+      source_bucket: bedrock-agentcore-codebuild-sources-536697227714-us-east-1
+    authorizer_configuration: null
+    oauth_configuration: null
